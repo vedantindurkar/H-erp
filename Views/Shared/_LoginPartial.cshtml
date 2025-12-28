@@ -1,0 +1,20 @@
+﻿@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="flex items-center space-x-4">
+        <span class="text-gray-700">Hello, @User.Identity.Name</span>
+        <form asp-controller="Auth" asp-action="Logout" method="post" class="inline">
+            <button type="submit" class="px-4 py-2 text-sm text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg">
+                Logout
+            </button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="flex items-center space-x-4">
+        <a asp-controller="Auth" asp-action="Login" class="text-indigo-600 hover:text-indigo-700">Login</a>
+        <a asp-controller="Auth" asp-action="Register" class="px-4 py-2 text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg">
+            Register
+        </a>
+    </div>
+}

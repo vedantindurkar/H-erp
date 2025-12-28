@@ -1,0 +1,87 @@
+﻿@model HotelERP.Models.Entities.Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-6">
+        <a href="/Order" class="text-indigo-600 hover:text-indigo-700 text-sm">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Orders
+        </a>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-6 text-white">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-2xl font-bold">Order @Model.OrderNumber</h1>
+                    <p class="mt-1 text-indigo-100">@Model.OrderDate.ToString("MMMM dd, yyyy hh:mm tt")</p>
+                </div>
+                <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-lg text-sm font-medium">
+                    @Model.OrderStatus
+                </span>
+            </div>
+        </div>
+
+        <div class="p-8 space-y-6">
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Order Type</h3>
+                    <p class="text-lg font-semibold text-gray-900">@Model.OrderType</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Customer</h3>
+                    <p class="text-lg font-semibold text-gray-900">@Model.Customer.User.FirstName @Model.Customer.User.LastName</p>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.SpecialInstructions))
+            {
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Special Instructions</h3>
+                    <p class="text-gray-900">@Model.SpecialInstructions</p>
+                </div>
+            }
+
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Order Items</h3>
+                <div class="space-y-3">
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-900">@item.ItemName</p>
+                                <p class="text-sm text-gray-600">Quantity: @item.Quantity × $@item.UnitPrice.ToString("N2")</p>
+                            </div>
+                            <p class="text-lg font-bold text-indigo-600">$@item.TotalPrice.ToString("N2")</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="border-t pt-6">
+                <div class="space-y-2">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Subtotal:</span>
+                        <span class="font-medium">$@Model.TotalAmount.ToString("N2")</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>Tax (18%):</span>
+                        <span class="font-medium">$@Model.TaxAmount.ToString("N2")</span>
+                    </div>
+                    @if (Model.DiscountAmount > 0)
+                    {
+                        <div class="flex justify-between text-green-600">
+                            <span>Discount:</span>
+                            <span class="font-medium">-$@Model.DiscountAmount.ToString("N2")</span>
+                        </div>
+                    }
+                    <div class="flex justify-between text-xl font-bold text-gray-900 pt-2 border-t">
+                        <span>Total:</span>
+                        <span class="text-indigo-600">$@Model.FinalAmount.ToString("N2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

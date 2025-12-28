@@ -1,0 +1,107 @@
+﻿@model HotelERP.Models.DTOs.Auth.RegisterDTO
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Hotel ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
+    <div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl w-full space-y-8 bg-white rounded-2xl shadow-2xl p-10">
+            <div class="text-center">
+                <div class="mx-auto h-16 w-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+                    <i class="fas fa-user-plus text-white text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Create Account</h2>
+                <p class="mt-2 text-sm text-gray-600">Join our hotel management system</p>
+            </div>
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-lg">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-circle text-red-400 mt-1"></i>
+                        <div class="ml-3">
+                            @Html.ValidationSummary(false, "", new { @class = "text-sm text-red-700" })
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <form asp-action="Register" method="post" class="mt-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label asp-for="FirstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                        <input asp-for="FirstName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <span asp-validation-for="FirstName" class="text-xs text-red-500 mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="LastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                        <input asp-for="LastName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <span asp-validation-for="LastName" class="text-xs text-red-500 mt-1"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label asp-for="Username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input asp-for="Username" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <span asp-validation-for="Username" class="text-xs text-red-500 mt-1"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input asp-for="Email" type="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <span asp-validation-for="Email" class="text-xs text-red-500 mt-1"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Phone" class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                    <input asp-for="Phone" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <span asp-validation-for="Phone" class="text-xs text-red-500 mt-1"></span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label asp-for="Password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input asp-for="Password" type="password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <span asp-validation-for="Password" class="text-xs text-red-500 mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="ConfirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <span asp-validation-for="ConfirmPassword" class="text-xs text-red-500 mt-1"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl hover:from-indigo-600 hover:to-purple-700 shadow-lg transform hover:scale-[1.02] transition-all font-medium">
+                    <i class="fas fa-user-plus mr-2"></i>Create Account
+                </button>
+
+                <div class="text-center mt-4">
+                    <p class="text-sm text-gray-600">
+                        Already have an account?
+                        <a asp-action="Login" class="font-medium text-indigo-600 hover:text-indigo-500">Sign in here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

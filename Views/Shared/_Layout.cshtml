@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hotel ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cute-shadow {
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1), 0 2px 4px -1px rgba(99, 102, 241, 0.06);
+        }
+
+        .cute-hover:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+    <div class="min-h-full">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm border-b border-indigo-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex">
+                        <div class="flex-shrink-0 flex items-center">
+                            <a href="/" class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-hotel text-white text-xl"></i>
+                                </div>
+                                <span class="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                                    Hotel ERP
+                                </span>
+                            </a>
+                        </div>
+                        <div class="hidden sm:ml-8 sm:flex sm:space-x-8">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a href="/" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 border-b-2 border-transparent hover:border-indigo-500">
+                                    Dashboard
+                                </a>
+                                <a href="/Order" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-900 hover:border-gray-300">
+                                    Orders
+                                </a>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- Notifications -->
+                            <button type="button" class="relative p-2 text-gray-400 hover:text-gray-500 rounded-full hover:bg-gray-100 cute-hover">
+                                <i class="fas fa-bell text-lg"></i>
+                                <span class="absolute top-0 right-0 block h-4 w-4 rounded-full bg-red-400 text-xs text-white flex items-center justify-center">3</span>
+                            </button>
+
+                            <!-- Profile dropdown -->
+                            <div class="relative ml-3">
+                                <button type="button" class="flex items-center space-x-2 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 p-2 hover:bg-gray-100 cute-hover">
+                                    <div class="h-8 w-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold">
+                                        @User.GetFullName().Substring(0, 1)
+                                    </div>
+                                    <span class="text-gray-700 font-medium">@User.GetFullName()</span>
+                                </button>
+                            </div>
+
+                            <form asp-controller="Auth" asp-action="Logout" method="post" class="inline">
+                                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg hover:from-indigo-600 hover:to-purple-700 cute-shadow cute-hover">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a href="/Auth/Login" class="px-4 py-2 text-sm font-medium text-indigo-600 hover:text-indigo-700">
+                                Login
+                            </a>
+                            <a href="/Auth/Register" class="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg hover:from-indigo-600 hover:to-purple-700 cute-shadow cute-hover">
+                                Register
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="py-8">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

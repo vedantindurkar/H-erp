@@ -1,0 +1,98 @@
+﻿@model IEnumerable<HotelERP.Models.Entities.Order>
+@{
+    ViewData["Title"] = "My Rooms";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            Welcome Back! 👋
+        </h1>
+        <p class="text-gray-600">Here's an overview of your recent activity</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-indigo-100">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Total Orders</p>
+                    <p class="text-3xl font-bold text-gray-900">@Model.Count()</p>
+                </div>
+                <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shopping-cart text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-100">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Completed</p>
+                    <p class="text-3xl font-bold text-green-600">@Model.Count(o => o.OrderStatus == "Completed")</p>
+                </div>
+                <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-check text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-yellow-100">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Pending</p>
+                    <p class="text-3xl font-bold text-yellow-600">@Model.Count(o => o.OrderStatus == "Pending")</p>
+                </div>
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-clock text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-semibold text-gray-900">Recent Orders</h2>
+            <a href="/Customer/Order/Create" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg hover:from-indigo-600 hover:to-purple-700">
+                <i class="fas fa-plus mr-2"></i>New Order
+            </a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-12">
+                <i class="fas fa-inbox text-gray-300 text-6xl mb-4"></i>
+                <p class="text-gray-600 mb-4">No orders yet</p>
+                <a href="/Customer/Order/Create" class="text-indigo-600 hover:text-indigo-700 font-medium">
+                    Place your first order →
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="space-y-4">
+                @foreach (var order in Model.Take(5))
+                {
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-1">
+                                <h3 class="font-semibold text-gray-900">@order.OrderNumber</h3>
+                                <span class="px-2 py-1 text-xs font-medium rounded-full
+                                    @(order.OrderStatus == "Completed" ? "bg-green-100 text-green-800" :
+                                      order.OrderStatus == "Pending" ? "bg-yellow-100 text-yellow-800" : "bg-blue-100 text-blue-800")">
+                                    @order.OrderStatus
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">@order.OrderType • @order.OrderDate.ToString("MMM dd, yyyy")</p>
+                        </div>
+                        <div class="text-right flex items-center space-x-4">
+                            <p class="text-lg font-bold text-indigo-600">$@order.FinalAmount.ToString("N2")</p>
+                            <a href="/Customer/Order/Details/@order.OrderId" class="text-indigo-600 hover:text-indigo-700">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@model HotelERP.Models.Entities.Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6">
+        <a href="/Staff/Order" class="text-blue-600 hover:text-blue-700">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Orders
+        </a>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-500 to-cyan-600 px-8 py-6 text-white">
+            <h1 class="text-2xl font-bold">Order @Model.OrderNumber</h1>
+            <p class="mt-1 text-blue-100">@Model.OrderDate.ToString("MMMM dd, yyyy hh:mm tt")</p>
+        </div>
+
+        <div class="p-8">
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Customer</h3>
+                    <p class="text-lg font-semibold text-gray-900">
+                        @Model.Customer.User.FirstName @Model.Customer.User.LastName
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Order Type</h3>
+                    <p class="text-lg font-semibold text-gray-900">@Model.OrderType</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Order Items</h3>
+                <div class="space-y-3">
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-900">@item.ItemName</p>
+                                <p class="text-sm text-gray-600">Qty: @item.Quantity × $@item.UnitPrice.ToString("N2")</p>
+                            </div>
+                            <p class="text-lg font-bold text-indigo-600">$@item.TotalPrice.ToString("N2")</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="border-t pt-6">
+                <div class="flex justify-between text-xl font-bold text-gray-900">
+                    <span>Total:</span>
+                    <span class="text-indigo-600">$@Model.FinalAmount.ToString("N2")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

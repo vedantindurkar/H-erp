@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cute-shadow {
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1), 0 2px 4px -1px rgba(99, 102, 241, 0.06);
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-50">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <div class="w-64 bg-gradient-to-b from-indigo-600 to-purple-700 text-white flex-shrink-0">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <i class="fas fa-hotel text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold">Admin Panel</span>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="/Admin/Dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/Admin/Order" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fas fa-shopping-cart w-5"></i>
+                        <span>Orders</span>
+                    </a>
+                    <a href="/Admin/Customer" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Customers</span>
+                    </a>
+                    <a href="/Admin/MenuItem" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fas fa-utensils w-5"></i>
+                        <span>Menu Items</span>
+                    </a>
+                    <a href="/Admin/Room" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fas fa-bed w-5"></i>
+                        <span>Rooms</span>
+                    </a>
+                    <a href="/Admin/Report" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fas fa-file-alt w-5"></i>
+                        <span>Reports</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Bar -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-semibold text-gray-800">@ViewData["Title"]</h2>
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                                @User.Identity.Name.Substring(0, 1).ToUpper()
+                            </div>
+                            <span class="text-gray-700 font-medium">@User.Identity.Name</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

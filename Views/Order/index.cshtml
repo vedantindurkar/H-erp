@@ -1,0 +1,352 @@
+﻿@model IEnumerable<HotelERP.Models.Entities.Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header Section -->
+    <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                <i class="fas fa-list-alt text-indigo-500 mr-3"></i>My Orders
+            </h1>
+            <p class="text-gray-600">View and track all your orders</p>
+        </div>
+        <a href="/Order/Create"
+           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl hover:from-indigo-600 hover:to-purple-700 shadow-lg transform hover:scale-105 transition-all">
+            <i class="fas fa-plus mr-2"></i>New Order
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="mb-6 bg-green-50 border-l-4 border-green-400 p-4 rounded-lg">
+            <div class="flex">
+                <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                <p class="ml-3 text-sm text-green-700">@TempData["SuccessMessage"]</p>
+            </div>
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <!-- Empty State -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+            <div class="mb-6">
+                <div class="mx-auto h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-inbox text-gray-400 text-5xl"></i>
+                </div>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">No orders yet</h3>
+            <p class="text-gray-600 mb-6">You haven't placed any orders. Start by browsing our menu!</p>
+            <a href="/Order/Create"
+               class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl hover:from-indigo-600 hover:to-purple-700 shadow-lg">
+                <i class="fas fa-plus mr-2"></i>Place Your First Order
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- Orders Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <!-- Desktop Table View -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gradient-to-r from-gray-50 to-indigo-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Order #
+                            </th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Type
+                            </th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Status
+                            </th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Amount
+                            </th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Date
+                            </th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                        @foreach (var order in Model)
+                        {
+                            <tr class="hover:bg-indigo-50 transition-colors">
+                                <!-- Order Number -->
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-receipt text-white text-sm"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-semibold text-gray-900">@order.OrderNumber</div>
+                                            <div class="text-xs text-gray-500">ID: @order.OrderId</div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <!-- Order Type -->
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        @if (order.OrderType == "RoomService")
+                                        {
+                                            <span class="text-2xl mr-2">🛎️</span>
+                                            <span class="text-sm text-gray-900">Room Service</span>
+                                        }
+                                        else if (order.OrderType == "Restaurant")
+                                        {
+                                            <span class="text-2xl mr-2">🍽️</span>
+                                            <span class="text-sm text-gray-900">Restaurant</span>
+                                        }
+                                        else if (order.OrderType == "Service")
+                                        {
+                                            <span class="text-2xl mr-2">✨</span>
+                                            <span class="text-sm text-gray-900">Service</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-sm text-gray-900">@order.OrderType</span>
+                                        }
+                                    </div>
+                                </td>
+
+                                <!-- Status Badge -->
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @{
+                                        var statusClass = order.OrderStatus switch
+                                        {
+                                            "Pending" => "bg-yellow-100 text-yellow-800 border-yellow-200",
+                                            "Confirmed" => "bg-blue-100 text-blue-800 border-blue-200",
+                                            "Preparing" => "bg-purple-100 text-purple-800 border-purple-200",
+                                            "Delivered" => "bg-green-100 text-green-800 border-green-200",
+                                            "Completed" => "bg-green-100 text-green-800 border-green-200",
+                                            "Cancelled" => "bg-red-100 text-red-800 border-red-200",
+                                            _ => "bg-gray-100 text-gray-800 border-gray-200"
+                                        };
+
+                                        var statusIcon = order.OrderStatus switch
+                                        {
+                                            "Pending" => "fa-clock",
+                                            "Confirmed" => "fa-check-circle",
+                                            "Preparing" => "fa-fire",
+                                            "Delivered" => "fa-check-double",
+                                            "Completed" => "fa-check-double",
+                                            "Cancelled" => "fa-times-circle",
+                                            _ => "fa-circle"
+                                        };
+                                    }
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border @statusClass">
+                                        <i class="fas @statusIcon mr-1.5"></i>
+                                        @order.OrderStatus
+                                    </span>
+                                </td>
+
+                                <!-- Amount -->
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-bold text-gray-900">$@order.FinalAmount.ToString("N2")</div>
+                                    <div class="text-xs text-gray-500">@order.OrderItems.Count() items</div>
+                                </td>
+
+                                <!-- Date -->
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900">@order.OrderDate.ToString("MMM dd, yyyy")</div>
+                                    <div class="text-xs text-gray-500">@order.OrderDate.ToString("hh:mm tt")</div>
+                                </td>
+
+                                <!-- Actions -->
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <div class="flex items-center space-x-2">
+                                        <a href="/Order/Details/@order.OrderId"
+                                           class="inline-flex items-center px-3 py-2 bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-100 transition-colors">
+                                            <i class="fas fa-eye mr-1.5"></i>
+                                            <span class="font-medium">View</span>
+                                        </a>
+
+                                        @if (order.OrderStatus == "Pending" || order.OrderStatus == "Confirmed")
+                                        {
+                                            <button onclick="cancelOrder(@order.OrderId, '@order.OrderNumber')"
+                                                    class="inline-flex items-center px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors">
+                                                <i class="fas fa-times mr-1.5"></i>
+                                                <span class="font-medium">Cancel</span>
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div class="md:hidden divide-y divide-gray-200">
+                @foreach (var order in Model)
+                {
+                    <div class="p-4 hover:bg-indigo-50 transition-colors">
+                        <!-- Order Header -->
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="h-10 w-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-receipt text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-gray-900">@order.OrderNumber</div>
+                                    <div class="text-xs text-gray-500">@order.OrderDate.ToString("MMM dd, yyyy")</div>
+                                </div>
+                            </div>
+                            @{
+                                var mobileStatusClass = order.OrderStatus switch
+                                {
+                                    "Pending" => "bg-yellow-100 text-yellow-800",
+                                    "Confirmed" => "bg-blue-100 text-blue-800",
+                                    "Preparing" => "bg-purple-100 text-purple-800",
+                                    "Delivered" => "bg-green-100 text-green-800",
+                                    "Completed" => "bg-green-100 text-green-800",
+                                    "Cancelled" => "bg-red-100 text-red-800",
+                                    _ => "bg-gray-100 text-gray-800"
+                                };
+                            }
+                            <span class="px-2.5 py-1 rounded-full text-xs font-medium @mobileStatusClass">
+                                @order.OrderStatus
+                            </span>
+                        </div>
+
+                        <!-- Order Details -->
+                        <div class="space-y-2 mb-3">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">Type:</span>
+                                <span class="font-medium text-gray-900">@order.OrderType</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">Items:</span>
+                                <span class="font-medium text-gray-900">@order.OrderItems.Count()</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">Total:</span>
+                                <span class="font-bold text-indigo-600 text-lg">$@order.FinalAmount.ToString("N2")</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex space-x-2">
+                            <a href="/Order/Details/@order.OrderId"
+                               class="flex-1 text-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-eye mr-1.5"></i>View Details
+                            </a>
+                            @if (order.OrderStatus == "Pending" || order.OrderStatus == "Confirmed")
+                            {
+                                <button onclick="cancelOrder(@order.OrderId, '@order.OrderNumber')"
+                                        class="px-4 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Pagination (if needed) -->
+        @if (Model.Count() > 20)
+        {
+            <div class="mt-6 flex items-center justify-between">
+                <div class="text-sm text-gray-700">
+                    Showing <span class="font-medium">1</span> to <span class="font-medium">@Model.Count()</span> of <span class="font-medium">@Model.Count()</span> orders
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50" disabled>
+                        <i class="fas fa-chevron-left mr-2"></i>Previous
+                    </button>
+                    <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50" disabled>
+                        Next<i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Cancel Order Function
+        async function cancelOrder(orderId, orderNumber) {
+            const reason = prompt(`Cancel order ${orderNumber}?\n\nPlease enter cancellation reason:`);
+
+            if (!reason) {
+                return; // User cancelled
+            }
+
+            if (reason.trim().length < 5) {
+                alert('Please provide a detailed reason (at least 5 characters)');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/OrderApi/Cancel/${orderId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ reason: reason.trim() })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast('success', 'Order cancelled successfully');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                } else {
+                    showToast('error', result.message || 'Failed to cancel order');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('error', 'An error occurred while cancelling the order');
+            }
+        }
+
+        // Toast Notification Function
+        function showToast(type, message) {
+            const bgColors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-yellow-500'
+            };
+
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                info: 'fa-info-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 ${bgColors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center space-x-3 transition-opacity duration-300`;
+            toast.innerHTML = `
+                <i class="fas ${icons[type]} text-xl"></i>
+                <span>${message}</span>
+            `;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Auto-refresh orders every 30 seconds
+        setInterval(() => {
+            // Optional: Silently check for new orders
+            console.log('Checking for order updates...');
+        }, 30000);
+    </script>
+}
