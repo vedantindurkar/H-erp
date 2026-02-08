@@ -122,7 +122,7 @@ class OrderCreatePage {
                 <div class="flex justify-between items-start mb-2">
                     <div class="flex-1">
                         <h4 class="font-medium text-gray-900">${item.itemName}</h4>
-                        <p class="text-sm text-gray-600">${utils.formatCurrency(item.unitPrice)} × ${item.quantity}</p>
+                        <p class="text-sm text-gray-600">${utils.formatCurrency(item.unitPrice)} X ${item.quantity}</p>
                     </div>
                     <button onclick="orderCreatePage.removeFromCart(${index})"
                             class="text-red-500 hover:text-red-700">
@@ -214,7 +214,8 @@ class OrderCreatePage {
             const request: CreateOrderRequest = {
                 customerId: 1, // Get from session
                 hotelId: 1, // Get from session
-                orderType: orderTypeEl.value,
+                orderType: orderTypeEl
+                .value,
                 specialInstructions: (document.getElementById('specialInstructions') as HTMLTextAreaElement)?.value || '',
                 discountAmount: 0,
                 createdBy: 1, // Get from session
