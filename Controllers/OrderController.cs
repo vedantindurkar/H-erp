@@ -6,6 +6,7 @@ using HotelERP.Extensions;
 namespace HotelERP.Controllers
 {
     [Authorize]
+
     public class OrderController : Controller
     {
         private readonly IOrderService _orderService;
