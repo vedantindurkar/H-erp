@@ -33,7 +33,7 @@ namespace HotelERP.Controllers
 
             IEnumerable<Models.Entities.Order> orders;
 
-            if (role == "Customer")
+            if (role == "Customer" || role == "user")
             {
                 var customer = await _customerService.GetCustomerByUserIdAsync(userId);
                 if (customer == null)

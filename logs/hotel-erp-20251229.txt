@@ -1,0 +1,228 @@
+2025-12-29 19:07:57.607 +05:30 [INF] Executed DbCommand (21ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT 1
+2025-12-29 19:07:57.693 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-12-29 19:07:57.696 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT 1
+2025-12-29 19:07:57.697 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-12-29 19:07:57.720 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-12-29 19:07:57.739 +05:30 [INF] No migrations were applied. The database is already up to date.
+2025-12-29 19:07:57.739 +05:30 [INF] Database migration completed successfully
+2025-12-29 19:07:57.746 +05:30 [INF] Hotel ERP Application Starting...
+2025-12-29 19:07:57.785 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-12-29 19:07:58.199 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/ - null null
+2025-12-29 19:07:58.412 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-29 19:07:58.413 +05:30 [INF] Hosting environment: Development
+2025-12-29 19:07:58.413 +05:30 [INF] Content root path: D:\.Net\HotelERP
+2025-12-29 19:07:59.603 +05:30 [WRN] Failed to determine the https port for redirect.
+2025-12-29 19:07:59.654 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.HomeController.Index (HotelERP)'
+2025-12-29 19:07:59.679 +05:30 [INF] Route matched with {action = "Index", controller = "Home", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller HotelERP.Controllers.HomeController (HotelERP).
+2025-12-29 19:08:18.403 +05:30 [INF] Executing ViewResult, running view Index.
+2025-12-29 19:08:19.368 +05:30 [INF] Executed ViewResult - view Index executed in 19669.8658ms.
+2025-12-29 19:08:19.371 +05:30 [INF] Executed action HotelERP.Controllers.HomeController.Index (HotelERP) in 19689.3665ms
+2025-12-29 19:08:19.371 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.HomeController.Index (HotelERP)'
+2025-12-29 19:08:19.388 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/ - 200 null text/html; charset=utf-8 21198.2873ms
+2025-12-29 19:08:19.408 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-29 19:08:19.413 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 3.9901ms
+2025-12-29 19:08:19.419 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2025-12-29 19:08:19.507 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 88.1168ms
+2025-12-29 19:08:27.507 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Auth/Login - null null
+2025-12-29 19:08:27.540 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.AuthController.Login (HotelERP)'
+2025-12-29 19:08:27.567 +05:30 [INF] Route matched with {action = "Login", controller = "Auth", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(System.String) on controller HotelERP.Controllers.AuthController (HotelERP).
+2025-12-29 19:08:28.592 +05:30 [INF] Executing ViewResult, running view Login.
+2025-12-29 19:08:28.744 +05:30 [INF] Executed ViewResult - view Login executed in 1117.7379ms.
+2025-12-29 19:08:28.744 +05:30 [INF] Executed action HotelERP.Controllers.AuthController.Login (HotelERP) in 1176.9108ms
+2025-12-29 19:08:28.744 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.AuthController.Login (HotelERP)'
+2025-12-29 19:08:28.748 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Auth/Login - 200 null text/html; charset=utf-8 1241.0872ms
+2025-12-29 19:08:28.797 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2025-12-29 19:08:28.800 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-29 19:08:28.807 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 6.934ms
+2025-12-29 19:08:28.817 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 20.2523ms
+2025-12-29 19:08:35.761 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:55299/Auth/Login - application/x-www-form-urlencoded 237
+2025-12-29 19:08:35.777 +05:30 [INF] CORS policy execution successful.
+2025-12-29 19:08:35.790 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.AuthController.Login (HotelERP)'
+2025-12-29 19:08:35.806 +05:30 [INF] Route matched with {action = "Login", controller = "Auth", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HotelERP.Models.DTOs.Auth.LoginDTO, System.String) on controller HotelERP.Controllers.AuthController (HotelERP).
+2025-12-29 19:08:36.736 +05:30 [INF] Executed DbCommand (116ms) [Parameters=[@__username_0='?' (Size = 100)], CommandType='"Text"', CommandTimeout='120']
+SELECT TOP(1) [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username], [r].[RoleId], [r].[CreatedDate], [r].[Description], [r].[RoleName], [h].[HotelId], [h].[Address], [h].[City], [h].[Country], [h].[CreatedDate], [h].[Email], [h].[HotelName], [h].[IsActive], [h].[ModifiedDate], [h].[Phone], [h].[State]
+FROM [Users] AS [u]
+INNER JOIN [Roles] AS [r] ON [u].[RoleId] = [r].[RoleId]
+LEFT JOIN [Hotels] AS [h] ON [u].[HotelId] = [h].[HotelId]
+WHERE [u].[Username] = @__username_0 AND [u].[IsActive] = CAST(1 AS bit)
+2025-12-29 19:08:37.197 +05:30 [INF] Executed DbCommand (33ms) [Parameters=[@p13='?' (DbType = Int32), @p0='?' (DbType = DateTime2), @p1='?' (Size = 100), @p2='?' (Size = 100), @p3='?' (DbType = Int32), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = DateTime2), @p7='?' (Size = 100), @p8='?' (DbType = DateTime2), @p9='?' (Size = 255), @p10='?' (Size = 20), @p11='?' (DbType = Int32), @p12='?' (Size = 100)], CommandType='"Text"', CommandTimeout='120']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [CreatedDate] = @p0, [Email] = @p1, [FirstName] = @p2, [HotelId] = @p3, [IsActive] = @p4, [IsEmailVerified] = @p5, [LastLoginDate] = @p6, [LastName] = @p7, [ModifiedDate] = @p8, [PasswordHash] = @p9, [Phone] = @p10, [RoleId] = @p11, [Username] = @p12
+OUTPUT 1
+WHERE [UserId] = @p13;
+2025-12-29 19:08:37.227 +05:30 [INF] AuthenticationScheme: Cookies signed in.
+2025-12-29 19:08:37.227 +05:30 [INF] User vedant logged in successfully
+2025-12-29 19:08:37.236 +05:30 [INF] Executing RedirectResult, redirecting to /Admin.
+2025-12-29 19:08:37.237 +05:30 [INF] Executed action HotelERP.Controllers.AuthController.Login (HotelERP) in 1430.9462ms
+2025-12-29 19:08:37.238 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.AuthController.Login (HotelERP)'
+2025-12-29 19:08:37.242 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:55299/Auth/Login - 302 null null 1481.613ms
+2025-12-29 19:08:37.249 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin - null null
+2025-12-29 19:08:37.265 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP)'
+2025-12-29 19:08:37.269 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Dashboard"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.DashboardController (HotelERP).
+2025-12-29 19:08:37.392 +05:30 [INF] Executed DbCommand (27ms) [Parameters=[@__hotelId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT [o].[OrderId], [o].[CancellationReason], [o].[CancelledDate], [o].[CompletedDate], [o].[CreatedBy], [o].[CustomerId], [o].[DeliveryDate], [o].[DiscountAmount], [o].[FinalAmount], [o].[HotelId], [o].[ModifiedDate], [o].[OrderDate], [o].[OrderNumber], [o].[OrderStatus], [o].[OrderType], [o].[RoomId], [o].[SpecialInstructions], [o].[TaxAmount], [o].[TotalAmount], [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username], [o0].[OrderItemId], [o0].[CreatedDate], [o0].[ItemName], [o0].[MenuItemId], [o0].[ModifiedDate], [o0].[OrderId], [o0].[Quantity], [o0].[SpecialRequest], [o0].[Status], [o0].[TotalPrice], [o0].[UnitPrice]
+FROM [Orders] AS [o]
+INNER JOIN [Customers] AS [c] ON [o].[CustomerId] = [c].[CustomerId]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+LEFT JOIN [OrderItems] AS [o0] ON [o].[OrderId] = [o0].[OrderId]
+WHERE [o].[HotelId] = @__hotelId_0
+ORDER BY [o].[OrderDate] DESC, [o].[OrderId], [c].[CustomerId], [u].[UserId]
+2025-12-29 19:08:37.835 +05:30 [INF] Executing ViewResult, running view Index.
+2025-12-29 19:08:38.003 +05:30 [INF] Executed ViewResult - view Index executed in 475.9365ms.
+2025-12-29 19:08:38.004 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP) in 733.8991ms
+2025-12-29 19:08:38.004 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP)'
+2025-12-29 19:08:38.004 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin - 200 null text/html; charset=utf-8 755.7347ms
+2025-12-29 19:08:38.046 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/dashboard.js - null null
+2025-12-29 19:08:38.052 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2025-12-29 19:08:38.057 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-29 19:08:38.064 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 4.4264ms
+2025-12-29 19:08:38.075 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/dashboard.js - 404 null null 30.3593ms
+2025-12-29 19:08:38.076 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/js/dashboard.js, Response status code: 404
+2025-12-29 19:08:38.081 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 29.3291ms
+2025-12-29 19:08:46.233 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/Order - null null
+2025-12-29 19:08:46.244 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.OrderController.Index (HotelERP)'
+2025-12-29 19:08:46.254 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String) on controller HotelERP.Areas.Admin.Controllers.OrderController (HotelERP).
+2025-12-29 19:08:46.297 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[@__hotelId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT [o].[OrderId], [o].[CancellationReason], [o].[CancelledDate], [o].[CompletedDate], [o].[CreatedBy], [o].[CustomerId], [o].[DeliveryDate], [o].[DiscountAmount], [o].[FinalAmount], [o].[HotelId], [o].[ModifiedDate], [o].[OrderDate], [o].[OrderNumber], [o].[OrderStatus], [o].[OrderType], [o].[RoomId], [o].[SpecialInstructions], [o].[TaxAmount], [o].[TotalAmount], [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username], [o0].[OrderItemId], [o0].[CreatedDate], [o0].[ItemName], [o0].[MenuItemId], [o0].[ModifiedDate], [o0].[OrderId], [o0].[Quantity], [o0].[SpecialRequest], [o0].[Status], [o0].[TotalPrice], [o0].[UnitPrice]
+FROM [Orders] AS [o]
+INNER JOIN [Customers] AS [c] ON [o].[CustomerId] = [c].[CustomerId]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+LEFT JOIN [OrderItems] AS [o0] ON [o].[OrderId] = [o0].[OrderId]
+WHERE [o].[HotelId] = @__hotelId_0
+ORDER BY [o].[OrderDate] DESC, [o].[OrderId], [c].[CustomerId], [u].[UserId]
+2025-12-29 19:08:46.943 +05:30 [INF] Executing ViewResult, running view Index.
+2025-12-29 19:08:46.968 +05:30 [INF] Executed ViewResult - view Index executed in 573.0983ms.
+2025-12-29 19:08:46.968 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.OrderController.Index (HotelERP) in 714.0832ms
+2025-12-29 19:08:46.968 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.OrderController.Index (HotelERP)'
+2025-12-29 19:08:46.980 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin/Order - 200 null text/html; charset=utf-8 746.6464ms
+2025-12-29 19:08:47.009 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2025-12-29 19:08:47.009 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-29 19:08:47.012 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 2.8717ms
+2025-12-29 19:08:47.026 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 16.8155ms
+2025-12-29 19:08:58.151 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/Create - null null
+2025-12-29 19:08:58.173 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.OrderController.Create (HotelERP)'
+2025-12-29 19:08:58.179 +05:30 [INF] Route matched with {action = "Create", controller = "Order", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create() on controller HotelERP.Controllers.OrderController (HotelERP).
+2025-12-29 19:08:58.220 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__hotelId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT [m].[MenuItemId], [m].[CategoryId], [m].[CreatedDate], [m].[Description], [m].[HotelId], [m].[ImageUrl], [m].[IsAvailable], [m].[ItemName], [m].[ItemType], [m].[ModifiedDate], [m].[PreparationTime], [m].[Price], [c].[CategoryId], [c].[CategoryName], [c].[CreatedDate], [c].[Description], [c].[IsActive]
+FROM [MenuItems] AS [m]
+INNER JOIN [Categories] AS [c] ON [m].[CategoryId] = [c].[CategoryId]
+WHERE [m].[HotelId] = @__hotelId_0 AND [m].[IsAvailable] = CAST(1 AS bit)
+2025-12-29 19:08:58.483 +05:30 [INF] Executing ViewResult, running view Create.
+2025-12-29 19:08:58.510 +05:30 [INF] Executed ViewResult - view Create executed in 232.765ms.
+2025-12-29 19:08:58.511 +05:30 [INF] Executed action HotelERP.Controllers.OrderController.Create (HotelERP) in 331.1908ms
+2025-12-29 19:08:58.511 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.OrderController.Create (HotelERP)'
+2025-12-29 19:08:58.513 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/Create - 200 null text/html; charset=utf-8 361.9258ms
+2025-12-29 19:08:58.559 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-29 19:08:58.565 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2025-12-29 19:08:58.565 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/compiled/order-create.js - null null
+2025-12-29 19:08:58.566 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 7.8194ms
+2025-12-29 19:08:58.587 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 22.801ms
+2025-12-29 19:08:58.595 +05:30 [INF] The file /js/compiled/order-create.js was not modified
+2025-12-29 19:08:58.597 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/compiled/order-create.js - 304 null text/javascript 31.9237ms
+2025-12-29 19:08:58.732 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/compiled/menu-service.js - null null
+2025-12-29 19:08:58.732 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/compiled/utils.js - null null
+2025-12-29 19:08:58.732 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/compiled/order-service.js - null null
+2025-12-29 19:08:58.733 +05:30 [INF] The file /js/compiled/menu-service.js was not modified
+2025-12-29 19:08:58.733 +05:30 [INF] The file /js/compiled/order-service.js was not modified
+2025-12-29 19:08:58.733 +05:30 [INF] The file /js/compiled/utils.js was not modified
+2025-12-29 19:08:58.733 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/compiled/menu-service.js - 304 null text/javascript 1.8291ms
+2025-12-29 19:08:58.734 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/compiled/order-service.js - 304 null text/javascript 1.1681ms
+2025-12-29 19:08:58.734 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/compiled/utils.js - 304 null text/javascript 1.9713ms
+2025-12-29 19:08:58.744 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/compiled/api-client.js - null null
+2025-12-29 19:08:58.745 +05:30 [INF] The file /js/compiled/api-client.js was not modified
+2025-12-29 19:08:58.745 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/compiled/api-client.js - 304 null text/javascript 0.9994ms
+2025-12-29 19:08:58.753 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/api/MenuItemApi/GetAll - application/json null
+2025-12-29 19:08:58.755 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.Api.MenuItemApiController.GetAll (HotelERP)'
+2025-12-29 19:08:58.766 +05:30 [INF] Route matched with {action = "GetAll", controller = "MenuItemApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller HotelERP.Controllers.Api.MenuItemApiController (HotelERP).
+2025-12-29 19:08:58.788 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT [m].[MenuItemId], [m].[CategoryId], [m].[CreatedDate], [m].[Description], [m].[HotelId], [m].[ImageUrl], [m].[IsAvailable], [m].[ItemName], [m].[ItemType], [m].[ModifiedDate], [m].[PreparationTime], [m].[Price], [c].[CategoryId], [c].[CategoryName], [c].[CreatedDate], [c].[Description], [c].[IsActive]
+FROM [MenuItems] AS [m]
+INNER JOIN [Categories] AS [c] ON [m].[CategoryId] = [c].[CategoryId]
+WHERE [m].[IsAvailable] = CAST(1 AS bit)
+2025-12-29 19:08:58.801 +05:30 [INF] Executing OkObjectResult, writing value of type 'HotelERP.Models.Common.ApiResponse`1[[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-12-29 19:08:58.876 +05:30 [INF] Executed action HotelERP.Controllers.Api.MenuItemApiController.GetAll (HotelERP) in 109.1305ms
+2025-12-29 19:08:58.876 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.Api.MenuItemApiController.GetAll (HotelERP)'
+2025-12-29 19:08:58.876 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/api/MenuItemApi/GetAll - 200 null application/json; charset=utf-8 123.1574ms
+2025-12-29 19:08:58.916 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/veg_sandwich.jpg - null null
+2025-12-29 19:08:58.924 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/veg_sandwich.jpg - 404 null null 7.7569ms
+2025-12-29 19:08:58.924 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/veg_sandwich.jpg, Response status code: 404
+2025-12-29 19:08:58.926 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/paneer_butter.jpg - null null
+2025-12-29 19:08:58.928 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/chicken_burger.jpg - null null
+2025-12-29 19:08:58.931 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/chicken_burger.jpg - 404 null null 3.6ms
+2025-12-29 19:08:58.932 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/chicken_burger.jpg, Response status code: 404
+2025-12-29 19:08:58.933 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/paneer_butter.jpg - 404 null null 6.399ms
+2025-12-29 19:08:58.935 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/paneer_butter.jpg, Response status code: 404
+2025-12-29 19:08:58.935 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/fries.jpg - null null
+2025-12-29 19:08:58.938 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/fries.jpg - 404 null null 3.0508ms
+2025-12-29 19:08:58.938 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/fries.jpg, Response status code: 404
+2025-12-29 19:08:58.934 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/lime_soda.jpg - null null
+2025-12-29 19:08:58.934 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/veg_biryani.jpg - null null
+2025-12-29 19:08:58.933 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/chicken_biryani.jpg - null null
+2025-12-29 19:08:58.942 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/chicken_biryani.jpg - 404 null null 8.3344ms
+2025-12-29 19:08:58.942 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/lime_soda.jpg - 404 null null 7.5183ms
+2025-12-29 19:08:58.942 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/chicken_biryani.jpg, Response status code: 404
+2025-12-29 19:08:58.942 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/lime_soda.jpg, Response status code: 404
+2025-12-29 19:08:58.942 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/veg_biryani.jpg - 404 null null 8.2318ms
+2025-12-29 19:08:58.942 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/veg_biryani.jpg, Response status code: 404
+2025-12-29 19:08:58.943 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/cold_coffee.jpg - null null
+2025-12-29 19:08:58.953 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/vanilla_icecream.jpg - null null
+2025-12-29 19:08:58.953 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/dosa.jpg - null null
+2025-12-29 19:08:58.954 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Order/brownie.jpg - null null
+2025-12-29 19:08:58.953 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/paneer.jpg - null null
+2025-12-29 19:08:58.953 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/idli.jpg - null null
+2025-12-29 19:08:58.954 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/cold_coffee.jpg - 404 null null 11.175ms
+2025-12-29 19:08:58.954 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/cold_coffee.jpg, Response status code: 404
+2025-12-29 19:08:58.957 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/vanilla_icecream.jpg - 404 null null 3.5467ms
+2025-12-29 19:08:58.957 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Order/brownie.jpg - 404 null null 3.3052ms
+2025-12-29 19:08:58.957 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/idli.jpg - 404 null null 3.357ms
+2025-12-29 19:08:58.957 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/paneer.jpg - 404 null null 3.7712ms
+2025-12-29 19:08:58.957 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/dosa.jpg - 404 null null 3.8473ms
+2025-12-29 19:08:58.957 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/vanilla_icecream.jpg, Response status code: 404
+2025-12-29 19:08:58.958 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/dosa.jpg, Response status code: 404
+2025-12-29 19:08:58.957 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/Order/brownie.jpg, Response status code: 404
+2025-12-29 19:08:58.957 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/idli.jpg, Response status code: 404
+2025-12-29 19:08:58.958 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/paneer.jpg, Response status code: 404
+2025-12-29 19:08:58.960 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/biryani.jpg - null null
+2025-12-29 19:08:58.963 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/biryani.jpg - 404 null null 2.3116ms
+2025-12-29 19:08:58.963 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/biryani.jpg, Response status code: 404
+2025-12-29 19:08:58.965 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/sandwich.jpg - null null
+2025-12-29 19:08:58.965 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/fries.jpg - null null
+2025-12-29 19:08:58.967 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/sandwich.jpg - 404 null null 2.239ms
+2025-12-29 19:08:58.967 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/fries.jpg - 404 null null 1.8698ms
+2025-12-29 19:08:58.967 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/sandwich.jpg, Response status code: 404
+2025-12-29 19:08:58.967 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/fries.jpg, Response status code: 404
+2025-12-29 19:08:58.968 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/lime.jpg - null null
+2025-12-29 19:08:58.968 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/coffee.jpg - null null
+2025-12-29 19:08:58.976 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/sundae.jpg - null null
+2025-12-29 19:08:58.975 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/dal.jpg - null null
+2025-12-29 19:08:58.976 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/gulabjamun.jpg - null null
+2025-12-29 19:08:58.976 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/coffee.jpg - 404 null null 8.1179ms
+2025-12-29 19:08:58.978 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/coffee.jpg, Response status code: 404
+2025-12-29 19:08:58.978 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/lime.jpg - 404 null null 10.3363ms
+2025-12-29 19:08:58.978 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/lime.jpg, Response status code: 404
+2025-12-29 19:08:58.983 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/water.jpg - null null
+2025-12-29 19:08:58.984 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/samosa.jpg - null null
+2025-12-29 19:08:58.984 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/naan.jpg - null null
+2025-12-29 19:08:58.984 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/gulabjamun.jpg - 404 null null 9.0028ms
+2025-12-29 19:08:58.984 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/sundae.jpg - 404 null null 9.0328ms
+2025-12-29 19:08:58.984 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/dal.jpg - 404 null null 9.0181ms
+2025-12-29 19:08:58.985 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/sundae.jpg, Response status code: 404
+2025-12-29 19:08:58.985 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/gulabjamun.jpg, Response status code: 404
+2025-12-29 19:08:58.985 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/dal.jpg, Response status code: 404
+2025-12-29 19:08:58.986 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/water.jpg - 404 null null 2.9438ms
+2025-12-29 19:08:58.986 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/water.jpg, Response status code: 404
+2025-12-29 19:08:58.987 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/naan.jpg - 404 null null 3.9442ms
+2025-12-29 19:08:58.987 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/samosa.jpg - 404 null null 4.1209ms
+2025-12-29 19:08:58.988 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/naan.jpg, Response status code: 404
+2025-12-29 19:08:58.988 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/samosa.jpg, Response status code: 404
+2025-12-29 19:08:58.991 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/images/brownie.jpg - null null
+2025-12-29 19:08:58.993 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/images/brownie.jpg - 404 null null 2.0262ms
+2025-12-29 19:08:58.993 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/images/brownie.jpg, Response status code: 404
