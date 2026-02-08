@@ -1,0 +1,283 @@
+﻿@model HotelERP.Models.Entities.Customer
+@{
+    ViewData["Title"] = "Customer Details";
+}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header Section -->
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                    <i class="fas fa-user text-indigo-500 mr-3"></i>Customer Details
+                </h1>
+                <p class="text-gray-600">Complete customer profile and activity information</p>
+            </div>
+            <a href="/Admin/Customer" class="px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Customers
+            </a>
+        </div>
+    </div>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="mb-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-lg">
+            <div class="flex">
+                <i class="fas fa-exclamation-circle text-red-400 mt-1"></i>
+                <p class="ml-3 text-sm text-red-700">@TempData["ErrorMessage"]</p>
+            </div>
+        </div>
+    }
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left Column - Customer Info -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Personal Information Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900">
+                        <i class="fas fa-user-circle text-indigo-500 mr-2"></i>Personal Information
+                    </h2>
+                    @if (Model.User.IsActive)
+                    {
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                            <i class="fas fa-check-circle mr-1"></i>Active
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-200">
+                            <i class="fas fa-times-circle mr-1"></i>Inactive
+                        </span>
+                    }
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Full Name</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">@Model.User.FirstName @Model.User.LastName</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Username</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">@Model.User.Username</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Customer ID</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">#@Model.CustomerId</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">User ID</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">#@Model.UserId</p>
+                    </div>
+                    @if (Model.DateOfBirth.HasValue)
+                    {
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Date of Birth</label>
+                            <p class="mt-1 text-lg font-semibold text-gray-900">@Model.DateOfBirth.Value.ToString("MMM dd, yyyy")</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Age</label>
+                            <p class="mt-1 text-lg font-semibold text-gray-900">@((DateTime.Now.Year - Model.DateOfBirth.Value.Year)) years</p>
+                        </div>
+                    }
+                </div>
+            </div>
+            <!-- Contact Information Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                    <i class="fas fa-address-book text-indigo-500 mr-2"></i>Contact Information
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Email Address</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">
+                            <i class="fas fa-envelope text-gray-400 mr-2"></i>@Model.User.Email
+                        </p>
+                        @if (Model.User.IsEmailVerified)
+                        {
+                            <span class="inline-flex items-center mt-1 text-xs text-green-600">
+                                <i class="fas fa-check-circle mr-1"></i>Verified
+                            </span>
+                        }
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Phone Number</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">
+                            <i class="fas fa-phone text-gray-400 mr-2"></i>@Model.User.Phone
+                        </p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-sm font-medium text-gray-600">Address</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">
+                            <i class="fas fa-map-marker-alt text-gray-400 mr-2"></i>
+                            @if (!string.IsNullOrEmpty(Model.Address))
+                            {
+                                @Model.Address
+                            }
+                            else
+                            {
+                                <span class="text-gray-400 italic">Not provided</span>
+                            }
+                        </p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">City</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">@(Model.City ?? "N/A")</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">State</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">@(Model.State ?? "N/A")</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Zip Code</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">@(Model.ZipCode ?? "N/A")</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Country</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">@(Model.Country ?? "N/A")</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Account Information Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                    <i class="fas fa-info-circle text-indigo-500 mr-2"></i>Account Information
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Preferred Payment Method</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">
+                            @if (!string.IsNullOrEmpty(Model.PreferredPaymentMethod))
+                            {
+                                <i class="fas fa-credit-card text-gray-400 mr-2"></i>
+                                @Model.PreferredPaymentMethod
+                            }
+                            else
+                            {
+                                <span class="text-gray-400 italic">Not set</span>
+                            }
+                        </p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Member Since</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-900">
+                            <i class="fas fa-calendar text-gray-400 mr-2"></i>@Model.CreatedDate.ToString("MMM dd, yyyy")
+                        </p>
+                    </div>
+                    @if (Model.User.LastLoginDate.HasValue)
+                    {
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Last Login</label>
+                            <p class="mt-1 text-lg font-semibold text-gray-900">
+                                <i class="fas fa-clock text-gray-400 mr-2"></i>@Model.User.LastLoginDate.Value.ToString("MMM dd, yyyy HH:mm")
+                            </p>
+                        </div>
+                    }
+                    @* @if (Model.ModifiedDate.HasValue)
+                    {
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Last Updated</label>
+                            <p class="mt-1 text-lg font-semibold text-gray-900">
+                                <i class="fas fa-edit text-gray-400 mr-2"></i>@Model.ModifiedDate.Value.ToString("MMM dd, yyyy")
+                            </p>
+                        </div>
+                    } *@
+                </div>
+            </div>
+        </div>
+        <!-- Right Column - Stats & Quick Info -->
+        <div class="space-y-6">
+            <!-- Loyalty Points Card -->
+            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl shadow-sm border border-yellow-200 p-6">
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-yellow-400 rounded-full mb-4">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium text-yellow-800 mb-1">Loyalty Points</p>
+                    <p class="text-4xl font-bold text-yellow-900">@Model.LoyaltyPoints</p>
+                    <p class="text-xs text-yellow-700 mt-2">Reward member</p>
+                </div>
+            </div>
+            <!-- Quick Actions Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    <i class="fas fa-bolt text-indigo-500 mr-2"></i>Quick Actions
+                </h3>
+                <div class="space-y-3">
+                    <a href="/Admin/Order?customerId=@Model.CustomerId"
+                       class="flex items-center justify-between p-3 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors">
+                        <span class="text-sm font-medium text-indigo-900">
+                            <i class="fas fa-shopping-cart mr-2"></i>View Orders
+                        </span>
+                        <i class="fas fa-arrow-right text-indigo-600"></i>
+                    </a>
+                    <a href="/Admin/Room?customerId=@Model.CustomerId"
+                       class="flex items-center justify-between p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
+                        <span class="text-sm font-medium text-purple-900">
+                            <i class="fas fa-bed mr-2"></i>View Bookings
+                        </span>
+                        <i class="fas fa-arrow-right text-purple-600"></i>
+                    </a>
+                    <button onclick="sendEmail('@Model.User.Email')"
+                            class="w-full flex items-center justify-between p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                        <span class="text-sm font-medium text-green-900">
+                            <i class="fas fa-envelope mr-2"></i>Send Email
+                        </span>
+                        <i class="fas fa-arrow-right text-green-600"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Account Status Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    <i class="fas fa-shield-alt text-indigo-500 mr-2"></i>Account Status
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Account Active</span>
+                        @if (Model.User.IsActive)
+                        {
+                            <span class="flex items-center text-green-600">
+                                <i class="fas fa-check-circle mr-1"></i>
+                                <span class="text-sm font-medium">Yes</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="flex items-center text-red-600">
+                                <i class="fas fa-times-circle mr-1"></i>
+                                <span class="text-sm font-medium">No</span>
+                            </span>
+                        }
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Email Verified</span>
+                        @if (Model.User.IsEmailVerified)
+                        {
+                            <span class="flex items-center text-green-600">
+                                <i class="fas fa-check-circle mr-1"></i>
+                                <span class="text-sm font-medium">Yes</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="flex items-center text-orange-600">
+                                <i class="fas fa-exclamation-circle mr-1"></i>
+                                <span class="text-sm font-medium">No</span>
+                            </span>
+                        }
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Role</span>
+                        <span class="px-2 py-1 bg-indigo-100 text-indigo-800 rounded text-xs font-medium">
+                            Customer
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        function sendEmail(email) {
+            window.location.href = 'mailto:' + email;
+        }
+    </script>
+}

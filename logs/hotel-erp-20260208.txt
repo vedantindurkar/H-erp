@@ -1646,3 +1646,249 @@ ORDER BY [o].[OrderDate] DESC, [o].[OrderId], [c].[CustomerId], [u].[UserId]
 2026-02-08 14:04:45.347 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/Customer - null null
 2026-02-08 14:04:45.377 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP)'
 2026-02-08 14:04:45.384 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Customer"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.CustomerController (HotelERP).
+2026-02-08 14:08:11.807 +05:30 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT 1
+2026-02-08 14:08:11.904 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-02-08 14:08:11.908 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT 1
+2026-02-08 14:08:11.909 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-02-08 14:08:11.935 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-02-08 14:08:11.965 +05:30 [INF] No migrations were applied. The database is already up to date.
+2026-02-08 14:08:11.966 +05:30 [INF] Database migration completed successfully
+2026-02-08 14:08:11.978 +05:30 [INF] Hotel ERP Application Starting...
+2026-02-08 14:08:12.040 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-02-08 14:08:12.360 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/ - null null
+2026-02-08 14:08:12.409 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-08 14:08:12.410 +05:30 [INF] Hosting environment: Development
+2026-02-08 14:08:12.410 +05:30 [INF] Content root path: D:\.Net\HotelERP
+2026-02-08 14:08:12.584 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-02-08 14:08:12.689 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.HomeController.Index (HotelERP)'
+2026-02-08 14:08:12.709 +05:30 [INF] Route matched with {action = "Index", controller = "Home", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller HotelERP.Controllers.HomeController (HotelERP).
+2026-02-08 14:08:12.746 +05:30 [INF] Executing RedirectResult, redirecting to /Admin.
+2026-02-08 14:08:12.752 +05:30 [INF] Executed action HotelERP.Controllers.HomeController.Index (HotelERP) in 38.4336ms
+2026-02-08 14:08:12.753 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.HomeController.Index (HotelERP)'
+2026-02-08 14:08:12.780 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin - null null
+2026-02-08 14:08:12.786 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/ - 302 null null 434.8782ms
+2026-02-08 14:08:12.801 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP)'
+2026-02-08 14:08:12.810 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Dashboard"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.DashboardController (HotelERP).
+2026-02-08 14:08:13.597 +05:30 [INF] Executed DbCommand (108ms) [Parameters=[@__hotelId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT [o].[OrderId], [o].[CancellationReason], [o].[CancelledDate], [o].[CompletedDate], [o].[CreatedBy], [o].[CustomerId], [o].[DeliveryDate], [o].[DiscountAmount], [o].[FinalAmount], [o].[HotelId], [o].[ModifiedDate], [o].[OrderDate], [o].[OrderNumber], [o].[OrderStatus], [o].[OrderType], [o].[RoomId], [o].[SpecialInstructions], [o].[TaxAmount], [o].[TotalAmount], [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username], [o0].[OrderItemId], [o0].[CreatedDate], [o0].[ItemName], [o0].[MenuItemId], [o0].[ModifiedDate], [o0].[OrderId], [o0].[Quantity], [o0].[SpecialRequest], [o0].[Status], [o0].[TotalPrice], [o0].[UnitPrice]
+FROM [Orders] AS [o]
+INNER JOIN [Customers] AS [c] ON [o].[CustomerId] = [c].[CustomerId]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+LEFT JOIN [OrderItems] AS [o0] ON [o].[OrderId] = [o0].[OrderId]
+WHERE [o].[HotelId] = @__hotelId_0
+ORDER BY [o].[OrderDate] DESC, [o].[OrderId], [c].[CustomerId], [u].[UserId]
+2026-02-08 14:08:18.061 +05:30 [INF] Executing ViewResult, running view Index.
+2026-02-08 14:08:18.590 +05:30 [INF] Executed ViewResult - view Index executed in 4613.0344ms.
+2026-02-08 14:08:18.592 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP) in 5781.159ms
+2026-02-08 14:08:18.592 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP)'
+2026-02-08 14:08:18.598 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin - 200 null text/html; charset=utf-8 5818.3144ms
+2026-02-08 14:08:18.675 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/dashboard.js - null null
+2026-02-08 14:08:18.685 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:08:18.691 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 5.0228ms
+2026-02-08 14:08:18.697 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/dashboard.js - 404 null null 30.7963ms
+2026-02-08 14:08:18.699 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/js/dashboard.js, Response status code: 404
+2026-02-08 14:08:18.711 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 14:08:18.796 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 85.1412ms
+2026-02-08 14:08:45.265 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/Customer - null null
+2026-02-08 14:08:45.278 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP)'
+2026-02-08 14:08:45.286 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Customer"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.CustomerController (HotelERP).
+2026-02-08 14:08:49.801 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username]
+FROM [Customers] AS [c]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+WHERE [u].[IsActive] = CAST(1 AS bit)
+2026-02-08 14:08:51.083 +05:30 [INF] Executing ViewResult, running view Index.
+2026-02-08 14:08:51.113 +05:30 [INF] Executed ViewResult - view Index executed in 1307.3267ms.
+2026-02-08 14:08:51.114 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP) in 5827.7332ms
+2026-02-08 14:08:51.114 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP)'
+2026-02-08 14:08:51.116 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin/Customer - 200 null text/html; charset=utf-8 5851.4077ms
+2026-02-08 14:08:51.162 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:08:51.164 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 2.4413ms
+2026-02-08 14:08:51.175 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 14:08:51.229 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 53.9158ms
+2026-02-08 14:10:13.889 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/Customer/Details/1 - null null
+2026-02-08 14:10:13.930 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Details (HotelERP)'
+2026-02-08 14:10:13.947 +05:30 [INF] Route matched with {area = "Admin", action = "Details", controller = "Customer"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller HotelERP.Areas.Admin.Controllers.CustomerController (HotelERP).
+2026-02-08 14:10:14.020 +05:30 [INF] Executed DbCommand (13ms) [Parameters=[@__customerId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT TOP(1) [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username]
+FROM [Customers] AS [c]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+WHERE [c].[CustomerId] = @__customerId_0
+2026-02-08 14:10:14.028 +05:30 [INF] Executing ViewResult, running view Details.
+2026-02-08 14:10:14.036 +05:30 [ERR] The view 'Details' was not found. Searched locations: ["/Areas/Admin/Views/Customer/Details.cshtml","/Areas/Admin/Views/Shared/Details.cshtml","/Views/Shared/Details.cshtml"]
+2026-02-08 14:10:14.054 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.CustomerController.Details (HotelERP) in 106.7987ms
+2026-02-08 14:10:14.056 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Details (HotelERP)'
+2026-02-08 14:10:14.063 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Details' was not found. The following locations were searched:
+/Areas/Admin/Views/Customer/Details.cshtml
+/Areas/Admin/Views/Shared/Details.cshtml
+/Views/Shared/Details.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-02-08 14:10:14.193 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin/Customer/Details/1 - 500 null text/html; charset=utf-8 304.3142ms
+2026-02-08 14:10:14.237 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 14:10:14.242 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:10:14.246 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 5.5657ms
+2026-02-08 14:10:14.257 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 19.7153ms
+2026-02-08 14:10:17.286 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:10:17.288 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 1.9287ms
+2026-02-08 14:18:10.296 +05:30 [WRN] The page at '/Areas/Admin/Views/Customer/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2026-02-08 14:23:32.682 +05:30 [INF] Executed DbCommand (51ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT 1
+2026-02-08 14:23:32.790 +05:30 [INF] Executed DbCommand (21ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-02-08 14:23:32.794 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT 1
+2026-02-08 14:23:32.795 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-02-08 14:23:32.823 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-02-08 14:23:32.843 +05:30 [INF] No migrations were applied. The database is already up to date.
+2026-02-08 14:23:32.844 +05:30 [INF] Database migration completed successfully
+2026-02-08 14:23:32.850 +05:30 [INF] Hotel ERP Application Starting...
+2026-02-08 14:23:32.893 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-02-08 14:23:33.211 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/ - null null
+2026-02-08 14:23:33.263 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-08 14:23:33.269 +05:30 [INF] Hosting environment: Development
+2026-02-08 14:23:33.269 +05:30 [INF] Content root path: D:\.Net\HotelERP
+2026-02-08 14:23:33.446 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-02-08 14:23:33.528 +05:30 [INF] Executing endpoint 'HotelERP.Controllers.HomeController.Index (HotelERP)'
+2026-02-08 14:23:33.543 +05:30 [INF] Route matched with {action = "Index", controller = "Home", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller HotelERP.Controllers.HomeController (HotelERP).
+2026-02-08 14:23:33.581 +05:30 [INF] Executing RedirectResult, redirecting to /Admin.
+2026-02-08 14:23:33.591 +05:30 [INF] Executed action HotelERP.Controllers.HomeController.Index (HotelERP) in 41.5977ms
+2026-02-08 14:23:33.593 +05:30 [INF] Executed endpoint 'HotelERP.Controllers.HomeController.Index (HotelERP)'
+2026-02-08 14:23:33.622 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin - null null
+2026-02-08 14:23:33.624 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/ - 302 null null 424.5192ms
+2026-02-08 14:23:33.644 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP)'
+2026-02-08 14:23:33.654 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Dashboard"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.DashboardController (HotelERP).
+2026-02-08 14:23:34.340 +05:30 [INF] Executed DbCommand (88ms) [Parameters=[@__hotelId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT [o].[OrderId], [o].[CancellationReason], [o].[CancelledDate], [o].[CompletedDate], [o].[CreatedBy], [o].[CustomerId], [o].[DeliveryDate], [o].[DiscountAmount], [o].[FinalAmount], [o].[HotelId], [o].[ModifiedDate], [o].[OrderDate], [o].[OrderNumber], [o].[OrderStatus], [o].[OrderType], [o].[RoomId], [o].[SpecialInstructions], [o].[TaxAmount], [o].[TotalAmount], [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username], [o0].[OrderItemId], [o0].[CreatedDate], [o0].[ItemName], [o0].[MenuItemId], [o0].[ModifiedDate], [o0].[OrderId], [o0].[Quantity], [o0].[SpecialRequest], [o0].[Status], [o0].[TotalPrice], [o0].[UnitPrice]
+FROM [Orders] AS [o]
+INNER JOIN [Customers] AS [c] ON [o].[CustomerId] = [c].[CustomerId]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+LEFT JOIN [OrderItems] AS [o0] ON [o].[OrderId] = [o0].[OrderId]
+WHERE [o].[HotelId] = @__hotelId_0
+ORDER BY [o].[OrderDate] DESC, [o].[OrderId], [c].[CustomerId], [u].[UserId]
+2026-02-08 14:23:40.639 +05:30 [INF] Executing ViewResult, running view Index.
+2026-02-08 14:23:41.175 +05:30 [INF] Executed ViewResult - view Index executed in 6447.3798ms.
+2026-02-08 14:23:41.177 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP) in 7522.8377ms
+2026-02-08 14:23:41.178 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.DashboardController.Index (HotelERP)'
+2026-02-08 14:23:41.188 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin - 200 null text/html; charset=utf-8 7566.514ms
+2026-02-08 14:23:41.263 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/js/dashboard.js - null null
+2026-02-08 14:23:41.266 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:23:41.272 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 5.4518ms
+2026-02-08 14:23:41.275 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/js/dashboard.js - 404 null null 12.4442ms
+2026-02-08 14:23:41.277 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:55299/js/dashboard.js, Response status code: 404
+2026-02-08 14:23:41.279 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 14:23:41.344 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 65.2278ms
+2026-02-08 14:23:55.344 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/Customer - null null
+2026-02-08 14:23:55.358 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP)'
+2026-02-08 14:23:55.366 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "Customer"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.CustomerController (HotelERP).
+2026-02-08 14:23:55.494 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='120']
+SELECT [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username]
+FROM [Customers] AS [c]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+WHERE [u].[IsActive] = CAST(1 AS bit)
+2026-02-08 14:23:56.415 +05:30 [INF] Executing ViewResult, running view Index.
+2026-02-08 14:23:56.449 +05:30 [INF] Executed ViewResult - view Index executed in 950.4374ms.
+2026-02-08 14:23:56.449 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP) in 1083.221ms
+2026-02-08 14:23:56.450 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Index (HotelERP)'
+2026-02-08 14:23:56.452 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin/Customer - 200 null text/html; charset=utf-8 1108.9162ms
+2026-02-08 14:23:56.511 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 14:23:56.515 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:23:56.521 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 5.9696ms
+2026-02-08 14:23:56.540 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 29.6572ms
+2026-02-08 14:23:58.889 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/Customer/Details/1 - null null
+2026-02-08 14:23:58.899 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Details (HotelERP)'
+2026-02-08 14:23:58.916 +05:30 [INF] Route matched with {area = "Admin", action = "Details", controller = "Customer"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller HotelERP.Areas.Admin.Controllers.CustomerController (HotelERP).
+2026-02-08 14:23:58.972 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__customerId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT TOP(1) [c].[CustomerId], [c].[Address], [c].[City], [c].[Country], [c].[CreatedDate], [c].[DateOfBirth], [c].[LoyaltyPoints], [c].[ModifiedDate], [c].[PreferredPaymentMethod], [c].[State], [c].[UserId], [c].[ZipCode], [u].[UserId], [u].[CreatedDate], [u].[Email], [u].[FirstName], [u].[HotelId], [u].[IsActive], [u].[IsEmailVerified], [u].[LastLoginDate], [u].[LastName], [u].[ModifiedDate], [u].[PasswordHash], [u].[Phone], [u].[RoleId], [u].[Username]
+FROM [Customers] AS [c]
+INNER JOIN [Users] AS [u] ON [c].[UserId] = [u].[UserId]
+WHERE [c].[CustomerId] = @__customerId_0
+2026-02-08 14:23:59.289 +05:30 [INF] Executing ViewResult, running view Details.
+2026-02-08 14:23:59.329 +05:30 [INF] Executed ViewResult - view Details executed in 350.9445ms.
+2026-02-08 14:23:59.330 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.CustomerController.Details (HotelERP) in 412.9584ms
+2026-02-08 14:23:59.330 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.CustomerController.Details (HotelERP)'
+2026-02-08 14:23:59.330 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin/Customer/Details/1 - 200 null text/html; charset=utf-8 441.6057ms
+2026-02-08 14:23:59.368 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 14:23:59.373 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 14:23:59.381 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 9.6999ms
+2026-02-08 14:23:59.391 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 22.8772ms
+2026-02-08 15:43:33.822 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/Admin/MenuItem - null null
+2026-02-08 15:43:34.035 +05:30 [INF] Executing endpoint 'HotelERP.Areas.Admin.Controllers.MenuItemController.Index (HotelERP)'
+2026-02-08 15:43:34.096 +05:30 [INF] Route matched with {area = "Admin", action = "Index", controller = "MenuItem"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller HotelERP.Areas.Admin.Controllers.MenuItemController (HotelERP).
+2026-02-08 15:43:34.382 +05:30 [INF] Executed DbCommand (27ms) [Parameters=[@__hotelId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='120']
+SELECT [m].[MenuItemId], [m].[CategoryId], [m].[CreatedDate], [m].[Description], [m].[HotelId], [m].[ImageUrl], [m].[IsAvailable], [m].[ItemName], [m].[ItemType], [m].[ModifiedDate], [m].[PreparationTime], [m].[Price], [c].[CategoryId], [c].[CategoryName], [c].[CreatedDate], [c].[Description], [c].[IsActive]
+FROM [MenuItems] AS [m]
+INNER JOIN [Categories] AS [c] ON [m].[CategoryId] = [c].[CategoryId]
+WHERE [m].[HotelId] = @__hotelId_0 AND [m].[IsAvailable] = CAST(1 AS bit)
+2026-02-08 15:43:35.516 +05:30 [INF] Executing ViewResult, running view Index.
+2026-02-08 15:43:35.567 +05:30 [INF] Executed action HotelERP.Areas.Admin.Controllers.MenuItemController.Index (HotelERP) in 1470.2255ms
+2026-02-08 15:43:35.570 +05:30 [INF] Executed endpoint 'HotelERP.Areas.Admin.Controllers.MenuItemController.Index (HotelERP)'
+2026-02-08 15:43:35.585 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The model item passed into the ViewDataDictionary is of type 'System.Collections.Generic.List`1[HotelERP.Models.Entities.MenuItem]', but this ViewDataDictionary instance requires a model item of type 'HotelERP.Models.DTOs.Dashboard.DashboardStatsDTO'.
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary.EnsureCompatible(Object value)
+   at lambda_method700(Closure, ViewDataDictionary)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorPagePropertyActivator.Activate(Object page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-02-08 15:43:35.757 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/Admin/MenuItem - 500 null text/html; charset=utf-8 1966.4095ms
+2026-02-08 15:43:35.790 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-08 15:43:35.791 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:55299/_vs/browserLink - null null
+2026-02-08 15:43:35.797 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_framework/aspnetcore-browser-refresh.js - 200 16501 application/javascript; charset=utf-8 6.6364ms
+2026-02-08 15:43:35.822 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:55299/_vs/browserLink - 200 null text/javascript; charset=UTF-8 31.4484ms
